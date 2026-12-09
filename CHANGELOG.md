@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+### Changed
+
+- Sync generic `Tutorials/` content from `qua-platform/qua-libs` main (`3f36d18c`); keep `qua_libs_core.telemetry` on instrumented tutorial scripts and preserve split-only paths (`intro-to-quam` without `trapped_ion`, no `intro-to-QUAlibrate` / `intro-to-qdac2`).
+
 ## [0.5.2] - 2026-11-18
 
 ### Added
