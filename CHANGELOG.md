@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+### Changed
+
+- Release workflow signs the Windows installer again before the zip is attached to the draft GitHub release. Linux and macOS installers are unchanged.
+
 ## [0.5.3] - 2026-12-09
 
 ### Changed
