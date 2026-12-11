@@ -5,11 +5,16 @@ dots, neutral atoms, trapped ions).
 
 ## Quick start
 
-**Pre-built (from the latest GitHub release):**
+Customer-facing installer docs are on the documentation site:
+[QUA Libraries Installer](https://docs.quantum-machines.co/latest/docs/Libraries/libs_installer/).
+Keep that page in sync when GUI options change. This README covers the CLI and
+building from source.
 
-- [Windows](https://github.com/qua-platform/qua-libs-core/releases/latest/download/QUA-Libraries-Installer-windows.zip) — unzip and run `QUA-Libraries-Installer.exe`
-- [macOS](https://github.com/qua-platform/qua-libs-core/releases/latest/download/QUA-Libraries-Installer-macos.zip) — unzip and run `QUA-Libraries-Installer` (Apple Silicon)
-- [Linux](https://github.com/qua-platform/qua-libs-core/releases/latest/download/QUA-Libraries-Installer-linux.zip) — unzip and run `QUA-Libraries-Installer`
+**Pre-built (from the latest public release in qua-platform/qua-libs-releases):**
+
+- [Windows](https://github.com/qua-platform/qua-libs-releases/releases/latest/download/QUA-Libraries-Installer-windows.zip) — unzip and run `QUA-Libraries-Installer.exe`
+- [macOS](https://github.com/qua-platform/qua-libs-releases/releases/latest/download/QUA-Libraries-Installer-macos.zip) — unzip and run `QUA-Libraries-Installer` (Apple Silicon)
+- [Linux](https://github.com/qua-platform/qua-libs-releases/releases/latest/download/QUA-Libraries-Installer-linux.zip) — unzip and run `QUA-Libraries-Installer`
 
 **GUI from source:**
 
@@ -82,8 +87,8 @@ This only changes which GitHub repo is cloned. `package_dir`, `workspace`, and
 keep that modality's folder layout — it is meant for a modified copy of an
 existing modality repo, not an unrelated project. The repo must be
 `owner/name` (no URL), and whoever runs the installer needs git access to
-that repository if it's private (see the main README's note on signing in to
-GitHub first).
+that repository if it's private (sign in to GitHub with git on that computer
+first).
 
 The clone can have the modality project either at its own root (the normal
 layout when cloning `qua-platform/qua-libs-<modality>` directly) or nested
@@ -129,9 +134,26 @@ To update an existing clone, follow the modality repository documentation.
 
 ## Telemetry
 
-See [docs/telemetry/INSTALLER.md](../../docs/telemetry/INSTALLER.md).
+See the installer's
+[Telemetry page](https://docs.quantum-machines.co/latest/docs/Libraries/libs_installer/#telemetry-page)
+docs and [Telemetry](https://docs.quantum-machines.co/latest/docs/Libraries/libs_telemetry/).
 
-Bundled scripts: `telemetry-self-host/`
+| CLI option | Effect |
+|------------|--------|
+| `--telemetry` | Record runs to a local file |
+| `--uptrace` | Also start a local Uptrace server (needs Docker) |
+| `--remote-dsn DSN` | With `--telemetry`, also send runs to this remote Uptrace server |
+| `--site-id UUID` | Label runs with this customer site id. Required with `--remote-dsn` |
+| `--skip-telemetry-setup` | With `--telemetry`, skip Uptrace and write a local-only settings file |
+| `--force-telemetry` | Set Uptrace up again even if it is already running |
+| `--skip-env` | Do not create the Python environment |
+| `--existing-action` | What to do if the folder exists: `reinstall`, `skip`, or `abort` |
+
+Bundled scripts: `telemetry-self-host/` (in the built installer:
+`_internal/telemetry-self-host/`). These are the only copy of the local Uptrace
+scripts; the
+[Uptrace page](https://docs.quantum-machines.co/latest/docs/Libraries/libs_telemetry_uptrace/)
+tells customers to run them from there.
 
 ## Building locally (test a change without a release)
 

@@ -1,5 +1,20 @@
 ## [Unreleased]
 
+### Added
+
+- `scripts/publish_installer.py` copies the installer zips from a qua-libs-core release to the public `qua-platform/qua-libs-releases` repo, which customers download from.
+
+### Changed
+
+- Release workflow signs the Windows installer again before the zip is attached to the draft GitHub release. Linux and macOS installers are unchanged.
+- Telemetry and installer documentation moved to the Quantum Machines documentation site (https://docs.quantum-machines.co/latest/docs/Libraries/libs_repository/). Installer download links point to `qua-platform/qua-libs-releases`.
+- The README is now a short package description, since it is also the PyPI page.
+
+### Removed
+
+- `Tutorials/` moved to the public `qua-platform/qua-libs-tutorials` repo, along with the `tutorials` optional dependencies.
+- `docs/telemetry/`, including the duplicate Uptrace scripts. The installer's bundled `telemetry-self-host/` is now the only copy.
+
 ## [0.5.3] - 2026-12-09
 
 ### Changed

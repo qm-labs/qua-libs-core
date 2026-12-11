@@ -1,16 +1,15 @@
 # Documentation index
 
-## Telemetry
-
-- [Overview](telemetry/README.md) — what is recorded, and how to read it
-- [Settings](telemetry/CONFIGURATION.md) — turn it on or off, choose where records go
-- [Installer](telemetry/INSTALLER.md) — what the installer sets up
-- [Recording your own scripts and calibrations](telemetry/HOW_TO_ADD_TELEMETRY.md)
-- [Browsing runs in a web interface](telemetry/SELF_HOSTING.md) — optional Uptrace server (needs Docker)
+Customer-facing documentation (telemetry, the installer, the platform
+repositories) lives on the Quantum Machines documentation site:
+[QUA Libraries](https://docs.quantum-machines.co/latest/docs/Libraries/libs_repository/).
+Its source is in [qm-labs/documentation-website](https://github.com/qm-labs/documentation-website)
+under `docs/docs/docs/Libraries/`. Update those pages when telemetry settings or
+installer options change.
 
 ## Installer
 
-- [Installer guide](../tools/installer/README.md) — GUI, CLI, build `.exe`, workspace layout
+- [Installer guide](../tools/installer/README.md) — CLI, building locally, workspace layout
 
 ## Repository
 
@@ -20,12 +19,10 @@
 - [Compatibility matrix](COMPATIBILITY.md)
 - [Main README](../README.md)
 
-## Sibling modality repositories
+## Related repositories
 
-Platform-specific examples and calibration graphs:
-
+- [qua-libs-releases](https://github.com/qua-platform/qua-libs-releases) — public installer downloads
+- [qua-libs-tutorials](https://github.com/qua-platform/qua-libs-tutorials) — generic QUA tutorials
 - [qua-libs-superconducting](https://github.com/qua-platform/qua-libs-superconducting)
-- [qua-libs-nv](https://github.com/qua-platform/qua-libs-nv)
 - [qua-libs-quantum-dots](https://github.com/qua-platform/qua-libs-quantum-dots)
-- [qua-libs-neutral-atoms](https://github.com/qua-platform/qua-libs-neutral-atoms)
-- [qua-libs-trapped-ion](https://github.com/qua-platform/qua-libs-trapped-ion)
+- `qua-libs-nv`, `qua-libs-neutral-atoms`, `qua-libs-trapped-ion` — not yet public

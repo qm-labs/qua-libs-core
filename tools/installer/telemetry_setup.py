@@ -37,7 +37,7 @@ def resolve_self_host_bundle(settings: InstallerSettings) -> Path:
 
     raise RuntimeError(
         f"Telemetry self-host bundle not found at {bundle}. "
-        "Re-download the installer or run from a complete qua-libs-core checkout."
+        "Re-download the installer and keep its _internal folder next to the executable."
     )
 
 

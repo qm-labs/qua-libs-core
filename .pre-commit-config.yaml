@@ -20,6 +20,3 @@ repos:
     hooks:
       - id: ruff
         args: [--fix]
-        # Tutorial scripts use QUA idioms and notebook-style layout; ruff is
-        # a local dev tool and is not gated in CI (see CONTRIBUTING.md).
-        exclude: ^Tutorials/

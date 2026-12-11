@@ -1,10 +1,10 @@
-# qua-libs-core: generic QUA tutorials, shared tooling, and the `qua_libs_core`
-# package (including `qua_libs_core.telemetry` for modality repositories).
+# qua-libs-core: the `qua_libs_core` package (including `qua_libs_core.telemetry`
+# for modality repositories) and the QUA Libraries installer source.
 
 [project]
 name = "qua-libs-core"
 dynamic = ["version"]
-description = "Generic QUA tutorials and shared libraries for modality-specific qua-libs repos"
+description = "Shared libraries, including telemetry, for the modality-specific QUA Libraries repos"
 readme = "README.md"
 license = { file = "LICENSE" }
 authors = [{ name = "Quantum Machines", email = "info@quantum-machines.co" }]
@@ -27,22 +27,10 @@ dependencies = [
     "tomli>=2.0.1; python_version < '3.11'",
 ]
 
-[project.optional-dependencies]
-tutorials = [
-    "qm-qua>=1.2.0",
-    "qualang-tools>=0.19.0",
-    "qm-saas",
-    "numpy>=1.18.5",
-    "scipy>=1.7.0",
-    "matplotlib>=3.2.2",
-    "plotly>=5.24.1",
-]
-
 [project.urls]
-Homepage = "https://github.com/qua-platform/qua-libs-core"
-Documentation = "https://github.com/qua-platform/qua-libs-core/tree/main/docs"
-Repository = "https://github.com/qua-platform/qua-libs-core"
-Issues = "https://github.com/qua-platform/qua-libs-core/issues"
+Homepage = "https://docs.quantum-machines.co/latest/docs/Libraries/libs_repository/"
+Documentation = "https://docs.quantum-machines.co/latest/docs/Libraries/libs_telemetry/"
+Download = "https://github.com/qua-platform/qua-libs-releases/releases"
 
 [build-system]
 requires = ["hatchling"]
