@@ -1,18 +1,16 @@
 # Contributing
 
-This repository holds generic QUA tutorials. Contributions are welcome — there
-are several ways to help.
-
-## Opening an issue
-
-The easiest way to contribute is to open an issue: report a problem with an
-example, ask a question, or propose something to add.
+This repository holds the `qua_libs_core` package (telemetry) and the QUA
+Libraries installer source. Generic tutorials live in
+[qua-libs-tutorials](https://github.com/qua-platform/qua-libs-tutorials), and
+customer-facing docs on the
+[documentation site](https://docs.quantum-machines.co/latest/docs/Libraries/libs_repository/).
 
 ## Contributing code
 
 Daily work lands on **`develop`**. `main` is updated only when cutting a release.
 
-1. Fork the repository (or use a clone) and create a branch from `develop`.
+1. Create a branch from `develop`.
 2. Make your changes.
 3. Run the checks under *Development* below.
 4. Open a Pull Request targeting **`develop`**.
@@ -21,12 +19,11 @@ Daily work lands on **`develop`**. `main` is updated only when cutting a release
 ## Development
 
 This repo uses [uv](https://docs.astral.sh/uv/) and targets Python 3.10–3.14
-(uv will fetch a suitable interpreter). Create a local environment — installs
-the `qua_libs_core` package, dev tools, and (with `--extra tutorials`) the QUA
-SDK and plotting stack used by `Tutorials/`:
+(uv will fetch a suitable interpreter). Create a local environment with the
+`qua_libs_core` package and dev tools:
 
 ```
-uv sync --extra tutorials
+uv sync
 ```
 
 ### Pre-commit

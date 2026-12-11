@@ -11,7 +11,8 @@ Typical QCA usage::
     telemetry.end()
 
 Calibration nodes: ``instrument_calibration_node(node)``. Generic spans after
-init: ``trace_function`` / ``trace_span``. See ``docs/telemetry/``.
+init: ``trace_function`` / ``trace_span``. See
+https://docs.quantum-machines.co/latest/docs/Libraries/libs_telemetry/.
 """
 
 from .config import force_flush, get_tracer, init_telemetry

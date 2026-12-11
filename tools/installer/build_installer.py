@@ -143,7 +143,8 @@ def write_dist_readme(dist_dir: Path) -> None:
         f"Run {exe_name} to start the installer.\n\n"
         "The _internal folder is standard PyInstaller output: it holds the bundled\n"
         "Python runtime, libraries, and data this installer needs (including the\n"
-        "local Uptrace self-host scripts referenced by docs/telemetry/INSTALLER.md).\n"
+        "local Uptrace scripts in _internal/telemetry-self-host, described at\n"
+        "https://docs.quantum-machines.co/latest/docs/Libraries/libs_telemetry_uptrace/).\n"
         "It is not optional and should stay next to the executable - don't move or\n"
         "delete it separately.\n",
         encoding="utf-8",

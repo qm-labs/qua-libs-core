@@ -1,8 +1,10 @@
 # Release process
 
 The installable package is **`qua_libs_core`** (telemetry and shared utilities).
-Tutorials and the graphical installer live in this repository but are **not**
-included in the PyPI wheel/sdist.
+The graphical installer lives in this repository but is **not** included in the
+PyPI wheel/sdist. This repository is private, so customers download the installer
+from the public [qua-platform/qua-libs-releases](https://github.com/qua-platform/qua-libs-releases)
+repo instead (see *Publish the installer* below).
 
 ## Version
 Package version is defined once in:
@@ -75,12 +77,33 @@ git push origin v0.1.1
 
 Pushing a tag matching `v*.*.*` triggers
 [`release_github.yaml`](../.github/workflows/release_github.yaml) (test, build,
-draft GitHub release).
+sign the Windows installer, draft GitHub release).
 
 Publish that draft on GitHub to trigger
 [`release_pypi.yaml`](../.github/workflows/release_pypi.yaml) (PyPI upload).
 
 Retry PyPI only: Actions → **Publish release to PyPI**, ref `v0.1.1`.
+
+5. Publish the installer to the public releases repo (next section).
+
+## Publish the installer
+
+Release assets on this private repo are not downloadable by customers. After
+the core release is published, copy its three installer zips to a release with
+the same tag in
+[qua-platform/qua-libs-releases](https://github.com/qua-platform/qua-libs-releases):
+
+```bash
+uv run python scripts/publish_installer.py v0.1.1 --dry-run   # download and check only
+uv run python scripts/publish_installer.py v0.1.1
+```
+
+The script uses your own `gh` login, so you need write access to
+`qua-platform/qua-libs-releases`. It refuses a draft core release
+(`--allow-draft` overrides), refuses to overwrite an existing public release
+(`--clobber` replaces its zips), and uses the tag's `CHANGELOG.md` section as the
+release notes (`--notes-file` overrides). Those notes are public, so keep
+changelog entries customer-appropriate.
 
 ## Workflows
 
@@ -94,19 +117,21 @@ Retry PyPI only: Actions → **Publish release to PyPI**, ref `v0.1.1`.
 |----------|----------|
 | PyPI wheel | `qua_libs_core` package + LICENSE metadata |
 | PyPI sdist | `qua_libs_core` source only |
-| GitHub release | Wheel, sdist, `QUA-Libraries-Installer-windows.zip`, `QUA-Libraries-Installer-macos.zip`, and `QUA-Libraries-Installer-linux.zip` |
+| GitHub release (private) | Wheel, sdist, `QUA-Libraries-Installer-windows.zip`, `QUA-Libraries-Installer-macos.zip`, and `QUA-Libraries-Installer-linux.zip` |
+| qua-libs-releases release (public) | The three installer zips, copied by `scripts/publish_installer.py` |
 
-README download links:
+Public download links, used by the documentation site and the qua-libs-releases README:
 
-- `https://github.com/qua-platform/qua-libs-core/releases/latest/download/QUA-Libraries-Installer-windows.zip`
-- `https://github.com/qua-platform/qua-libs-core/releases/latest/download/QUA-Libraries-Installer-macos.zip`
-- `https://github.com/qua-platform/qua-libs-core/releases/latest/download/QUA-Libraries-Installer-linux.zip`
+- `https://github.com/qua-platform/qua-libs-releases/releases/latest/download/QUA-Libraries-Installer-windows.zip`
+- `https://github.com/qua-platform/qua-libs-releases/releases/latest/download/QUA-Libraries-Installer-macos.zip`
+- `https://github.com/qua-platform/qua-libs-releases/releases/latest/download/QUA-Libraries-Installer-linux.zip`
 
-Keep those filenames if you change the zip step. The links only work after a
-**published** release that includes the zips (drafts are not visible as “latest”).
+Keep those filenames if you change the zip step; `scripts/publish_installer.py`
+expects them too. The links only work after a **published** qua-libs-releases
+release that includes the zips.
 
-Not published to PyPI: `Tutorials/`, `tools/installer/`, tests, docs. Users get
-those from the GitHub repository or the graphical installer zips.
+Not published to PyPI: `tools/installer/`, tests, docs. Customers get the
+installer from qua-libs-releases.
 
 ## Installer alignment
 
