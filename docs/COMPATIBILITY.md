@@ -5,6 +5,7 @@ planning an install or validating your environment.
 
 | qua-libs-core | qm-qua | Python | Notes |
 |---------------|--------|--------|-------|
+| 0.5.4 | 1.3.1 (lockfile) | 3.10–3.14 | Requires `uptrace>=1.28.1`, so an upgrade cannot fall back to an old `uptrace` that fails to import with a newer OpenTelemetry SDK. No other behavior change. |
 | 0.5.3 | 1.3.1 (lockfile) | 3.10–3.14 | Generic `Tutorials/` content synced from `qua-platform/qua-libs` main (`3f36d18c`); telemetry on instrumented tutorial scripts unchanged in behavior. |
 | 0.5.2 | 1.3.1 (lockfile) | 3.10–3.14 | Installer telemetry page can record locally, start local Uptrace, or send to a remote DSN with a required `site_id`. Runs include installed package versions and omit the computer hostname. Installer zips are unsigned. |
 | 0.5.1 | 1.3.1 (lockfile) | 3.10–3.14 | Same installer behavior as 0.5.0. Installer zips are unsigned so the release workflow can build. |
