@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+### Fixed
+
+- Raise the `uptrace` lower bound to `>=1.28.1`. Releases up to 1.27 accept any OpenTelemetry SDK 1.x, so when a new SDK outran `uptrace`, an upgrade fell back to `uptrace` 1.27 and `import uptrace` failed with `cannot import name 'LoggingHandler'`. Later releases pin the SDK to one minor version, so a conflict now fails at install time instead.
+
 ## [0.5.3] - 2026-12-09
 
 ### Changed
